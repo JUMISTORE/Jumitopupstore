@@ -77,6 +77,13 @@ body{background:#f2f8f5;color:#1e3f2d;padding-bottom:130px}
 .btn-line{background:linear-gradient(135deg,#06c755,#05b34c)}
 .btn-fb{background:linear-gradient(135deg,#0084ff,#0066cc)}
 .hidden{display:none !important}
+.search-wrap{position:relative;display:flex;align-items:center}
+#searchInput{padding-right:64px}
+#searchInput::-webkit-search-cancel-button,
+#searchInput::-webkit-search-decoration,
+#searchInput::-webkit-search-results-button,
+#searchInput::-webkit-search-results-decoration{-webkit-appearance:none;appearance:none}
+#clearSearchBtn{position:absolute;right:12px;border:0;background:transparent;color:#2563eb;font-size:13px;font-weight:600;line-height:1;padding:6px 4px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -99,9 +106,25 @@ body{background:#f2f8f5;color:#1e3f2d;padding-bottom:130px}
   <!-- หน้าแรก -->
   <div id="home-page">
     <div class="card">
-      <div class="search-wrap">
-        <input type="text" id="searchInput" class="search-input" placeholder="🔍 ค้นหาเกม, บัตรเติมเกม, เครือข่ายมือถือ, แอปพรีเมี่ยม..." oninput="filterMenu()">
-      </div>
+    <div class="search-wrap" style="position:relative;display:flex;align-items:center;">
+  <input
+    type="search"
+    id="searchInput"
+    class="search-input"
+    enterkeyhint="search"
+    placeholder="🔍 ค้นหาเกม, บัตรเติมเกม, เครือข่ายมือถือ, แอปพรีเมี่ยม..."
+    oninput="filterMenu(); syncClearSearch();"
+    onkeydown="handleSearchKey(event)"
+    style="padding-right:64px;"
+  >
+  <button
+    id="clearSearchBtn"
+    type="button"
+    onclick="clearSearch()"
+    aria-label="ล้างคำค้นหา"
+    style="display:none;position:absolute;right:12px;border:0;background:transparent;font-size:13px;font-weight:600;line-height:1;color:#2563eb;padding:6px 4px;cursor:pointer;"
+  >ยกเลิก</button>
+</div>
 
       <!-- หมวด 1: เติมเกม & บัตรเติมเกม -->
       <div class="cat-section" data-cat="game">
@@ -640,7 +663,7 @@ function getMsg() {
     const amountRaw = (document.getElementById(`amount-${currentGame}`)?.value || '').trim();
 
     if (!phone || phone.length < 9) {
-      alert('🌸 กรุณากรอกเบอร์โทรศัพท์ให้ครบก่อนสั่งซื้อน้า');
+      jumialert('🌸 กรุณากรอกเบอร์โทรศัพท์ให้ครบก่อนสั่งซื้อน้า');
       document.getElementById(`phone-${currentGame}`)?.focus();
       return null;
     }
@@ -648,7 +671,7 @@ function getMsg() {
       const msg = cfg.allowFive
         ? '🌸 กรุณาเติมเงินลงท้ายด้วยเลข 0 หรือ 5 ค่ะ'
         : '🌸 กรุณาเติมเงินลงท้ายด้วยเลข 0 ค่ะ';
-      alert(msg);
+      jumialert(msg);
       document.getElementById(`amount-${currentGame}`)?.focus();
       return null;
     }
@@ -657,7 +680,7 @@ function getMsg() {
   }
 
   if (selectedPacks.length === 0) {
-    alert('🌸 กรุณาจิ้มแพ็กเกจที่ต้องการก่อนน้า');
+    jumialert('🌸 กรุณาจิ้มแพ็กเกจที่ต้องการก่อนน้า');
     return null;
   }
 
@@ -682,7 +705,7 @@ function getMsg() {
   if (currentGame === 'ff-page') {
     const ffUid = (document.getElementById('ff-uid')?.value || '').trim();
     if (!ffUid) {
-      alert('🌸 กรุณากรอก UID เกม Free Fire ก่อนสั่งซื้อน้า');
+      jumialert('🌸 กรุณากรอก UID เกม Free Fire ก่อนสั่งซื้อน้า');
       document.getElementById('ff-uid')?.focus();
       return null;
     }
@@ -692,12 +715,12 @@ function getMsg() {
   const u = (document.getElementById('uid')?.value || '').trim();
   const z = (document.getElementById('zoneid')?.value || '').trim();
   if (!u) {
-    alert('🌸 กรุณากรอก User ID (เลขไอดี) ก่อนสั่งซื้อน้า');
+    jumialert('🌸 กรุณากรอก User ID (เลขไอดี) ก่อนสั่งซื้อน้า');
     document.getElementById('uid')?.focus();
     return null;
   }
   if (!z) {
-    alert('🌸 กรุณากรอก Zone ID (เลขในวงเล็บ) ก่อนสั่งซื้อน้า');
+    jumialert('🌸 กรุณากรอก Zone ID (เลขในวงเล็บ) ก่อนสั่งซื้อน้า');
     document.getElementById('zoneid')?.focus();
     return null;
   }
@@ -718,7 +741,7 @@ function orderMessenger() {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(m).catch(() => {});
   }
-  alert("คัดลอกออเดอร์ให้แล้ว! กด 'วาง (Paste)' ในแชตเพจเพื่อส่งบิลได้เลยน้า 💖");
+  jumialert("คัดลอกออเดอร์ให้แล้ว! กด 'วาง (Paste)' ในแชตเพจเพื่อส่งบิลได้เลยน้า 💖");
   window.location.href = url;
 }
 
@@ -764,6 +787,71 @@ function filterMenu() {
     emptyEl.classList.toggle('hidden', !(q && totalVisibleCards === 0));
   }
 }
+function syncClearSearch() {
+  const input = document.getElementById('searchInput');
+  const btn = document.getElementById('clearSearchBtn');
+  if (!input || !btn) return;
+  btn.style.display = input.value.trim() ? 'block' : 'none';
+}
+
+function clearSearch() {
+  const input = document.getElementById('searchInput');
+  if (!input) return;
+  input.value = '';
+  filterMenu();
+  syncClearSearch();
+  input.focus();
+}
+function handleSearchKey(e) {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  filterMenu();
+  syncClearSearch();
+  e.target.blur();
+}
+</script>
+<div id="jumiBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);align-items:center;justify-content:center;z-index:99999;padding:20px;">
+  <div style="background:#fff;border-radius:18px;max-width:320px;width:100%;padding:20px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.2);">
+    <div style="font-weight:700;color:#15803d;margin-bottom:8px;">JUMI Topup &amp; Store</div>
+    <div id="jumiBoxText" style="color:#1f2937;font-size:15px;margin-bottom:16px;"></div>
+    <button id="jumiBoxOk" type="button" style="width:100%;border:0;border-radius:12px;padding:10px;background:#16a34a;color:#fff;font-weight:700;">ตกลง</button>
+  </div>
+</div>
+
+<div id="jumiBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);align-items:center;justify-content:center;z-index:99999;padding:20px;">
+  <div style="background:#fff;border-radius:18px;max-width:340px;width:100%;padding:20px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.22);border:1.5px solid #bfe0cf;">
+    <div style="font-weight:700;color:#15803d;font-size:16px;margin-bottom:8px;">JUMI Topup &amp; Store</div>
+    <div id="jumiBoxText" style="color:#1f2937;font-size:14px;line-height:1.55;margin-bottom:16px;white-space:pre-line;word-break:break-word;"></div>
+    <button id="jumiBoxOk" type="button" style="width:100%;border:0;border-radius:12px;padding:11px;background:#16a34a;color:#fff;font-weight:700;font-size:14px;cursor:pointer;">ตกลง</button>
+  </div>
+</div>
+
+<script>
+  let jumiOnOk = null;
+
+  function jumialert(msg, onOk) {
+    const box = document.getElementById('jumiBox');
+    const textEl = document.getElementById('jumiBoxText');
+    if (!box || !textEl) return;
+    textEl.textContent = String(msg ?? '');
+    jumiOnOk = typeof onOk === 'function' ? onOk : null;
+    box.style.display = 'flex';
+  }
+
+  function closeJumiBox() {
+    const box = document.getElementById('jumiBox');
+    if (box) box.style.display = 'none';
+    if (typeof jumiOnOk === 'function') {
+      const cb = jumiOnOk;
+      jumiOnOk = null;
+      cb();
+    }
+  }
+
+  document.getElementById('jumiBoxOk').onclick = closeJumiBox;
+  document.getElementById('jumiBox').addEventListener('click', (e) => {
+    if (e.target.id === 'jumiBox') closeJumiBox();
+  });
 </script>
 </body>
 </html>
