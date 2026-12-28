@@ -479,10 +479,10 @@ if (BANNER_URL) {
 }
 
 const MOBILE_CONFIG = {
-  'ais-page':  { name: 'AIS',        img: 'ais.JPG',  allowFive: false, ruleText: 'กรุณาเติมลงท้ายด้วยเลข 0 เท่านั้น (ไม่มีค่าบริการ)' },
-  'true-page': { name: 'TrueMove H', img: 'true.JPG', allowFive: true,  ruleText: 'กรุณาเติมลงท้ายด้วยเลข 0 หรือเลข 5 เท่านั้น (ไม่มีค่าบริการ)' },
-  'dtac-page': { name: 'dtac',       img: 'dtac.JPG', allowFive: false, ruleText: 'กรุณาเติมลงท้ายด้วยเลข 0 เท่านั้น (ไม่มีค่าบริการ)' },
-  'nt-page':   { name: 'NT',         img: 'nt.PNG',   allowFive: false, ruleText: 'กรุณาเติมลงท้ายด้วยเลข 0 เท่านั้น (ไม่มีค่าบริการ)' }
+  'ais-page':  { name: 'AIS',        img: 'ais.JPG',  allowFive: false, ruleText: 'กรุณาเติมเงินลงท้ายด้วยเลข 0 เท่านั้น (ไม่มีค่าบริการ)' },
+  'true-page': { name: 'TrueMove H', img: 'true.JPG', allowFive: true,  ruleText: 'กรุณาเติมเงินลงท้ายด้วยเลข 0 หรือเลข 5 เท่านั้น (ไม่มีค่าบริการ)' },
+  'dtac-page': { name: 'dtac',       img: 'dtac.JPG', allowFive: false, ruleText: 'กรุณาเติมเงินลงท้ายด้วยเลข 0 เท่านั้น (ไม่มีค่าบริการ)' },
+  'nt-page':   { name: 'NT',         img: 'nt.PNG',   allowFive: false, ruleText: 'กรุณาเติมเงินลงท้ายด้วยเลข 0 เท่านั้น (ไม่มีค่าบริการ)' }
 };
 
 // สร้างหน้าเติมเงินมือถืออัตโนมัติ
@@ -490,8 +490,8 @@ Object.entries(MOBILE_CONFIG).forEach(([pageId, cfg]) => {
   const el = document.getElementById(pageId);
   if (!el) return;
   const suffixMsg = cfg.allowFive
-    ? 'กรุณาเติมลงท้ายด้วยเลข 0 หรือ 5 ค่ะ'
-    : 'กรุณาเติมลงท้ายด้วยเลข 0 ค่ะ';
+    ? 'กรุณาเติมเงินลงท้ายด้วยเลข 0 หรือ 5 ค่ะ'
+    : 'กรุณาเติมเงินลงท้ายด้วยเลข 0 ค่ะ';
 
   el.innerHTML = `
     <button class="back-btn" onclick="openPage('home-page')">⬅️ กลับหน้าเลือกบริการ</button>
@@ -646,8 +646,8 @@ function getMsg() {
     }
     if (!isValidMobileAmount(currentGame, amountRaw)) {
       const msg = cfg.allowFive
-        ? '🌸 กรุณาเติมลงท้ายด้วยเลข 0 หรือ 5 ค่ะ'
-        : '🌸 กรุณาเติมลงท้ายด้วยเลข 0 ค่ะ';
+        ? '🌸 กรุณาเติมเงินลงท้ายด้วยเลข 0 หรือ 5 ค่ะ'
+        : '🌸 กรุณาเติมเงินลงท้ายด้วยเลข 0 ค่ะ';
       alert(msg);
       document.getElementById(`amount-${currentGame}`)?.focus();
       return null;
