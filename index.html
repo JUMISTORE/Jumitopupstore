@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JUMI Topup & Store - เติมเกมราคาถูก</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Prompt',sans-serif}
+body{background:#f2f8f5;color:#1e3f2d;padding-bottom:130px}
+
+.header{background:linear-gradient(135deg,#0f4c29,#2e8b57,#4caf50);color:#fff;padding:18px 16px;border-bottom:4px solid #d4af37;box-shadow:0 4px 12px rgba(15,76,41,.3);display:flex;align-items:center;justify-content:center;gap:14px}
+.logo-box{width:60px;height:60px;border-radius:14px;background:rgba(255,255,255,.25);border:2px solid #fff;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.logo-box img{width:100%;height:100%;object-fit:cover}
+.header-text h1{font-size:22px;color:#fff;line-height:1.2}
+.header-text p{font-size:13px;color:#e8f5e9;margin-top:4px}
+
+.banner-wrap{max-width:720px;margin:14px auto 0;padding:0 16px}
+.banner-img{width:100%;border-radius:16px;box-shadow:0 4px 12px rgba(46,139,87,.2);display:block}
+
+.container{max-width:720px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 4px 15px rgba(46,139,87,.1);border:1.5px solid #d4ece0}
+
+.search-wrap{margin-bottom:14px}
+.search-input{width:100%;padding:12px 16px;border:2px solid #c8e6c9;border-radius:14px;font-size:14px;background:#fff;outline:none;transition:.2s;color:#1b4332}
+.search-input:focus{border-color:#2e8b57;box-shadow:0 0 0 3px rgba(46,139,87,.15)}
+
+.cat-section{margin-bottom:18px}
+.cat-header{font-size:15px;font-weight:700;color:#1e3f2d;background:#e8f5e9;padding:9px 14px;border-radius:12px;border-left:4px solid #2e8b57;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:540px){.menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.game-card{background:linear-gradient(180deg,#ffffff,#f2f9f5);border:2px solid #bfe0cf;border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer;transition:.2s;min-width:0}
+.game-card:hover{transform:translateY(-3px);border-color:#2e8b57;box-shadow:0 6px 14px rgba(46,139,87,.2)}
+.game-icon{width:64px;height:64px;border-radius:16px;margin:0 auto 8px;background:linear-gradient(135deg,#2e8b57,#81c784);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.1)}
+.game-icon img{width:100%;height:100%;object-fit:cover}
+.game-card h3{font-size:15px;color:#1b4332;font-weight:700}
+.game-card span{font-size:11px;color:#2e8b57;font-weight:500;display:block;margin-top:2px}
+
+.empty-search{text-align:center;padding:28px 14px;color:#3d6b52;background:#f4faf7;border:1.5px dashed #bfe0cf;border-radius:16px;font-size:14px}
+
+.back-btn{background:#e2f3ea;color:#1b5e20;border:1px solid #b7dec9;padding:8px 14px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:12px;display:inline-flex;align-items:center;gap:4px}
+.game-title{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.input-group{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+@media(max-width:480px){.input-group{grid-template-columns:1fr}}
+.input-box label{display:block;font-size:12px;font-weight:600;color:#2d5a43;margin-bottom:4px}
+.input-box input{width:100%;padding:10px 12px;border:1.5px solid #bfe0cf;border-radius:12px;font-size:14px;background:#f7fbf9;outline:none;color:#1b4332}
+.input-box input:focus{border-color:#2e8b57;box-shadow:0 0 0 3px rgba(46,139,87,.2)}
+
+.info-box{background:#f4faf7;border:1px solid #d4ece0;border-radius:12px;padding:10px 12px;font-size:12px;color:#2d5a43;line-height:1.55;margin-top:8px}
+.warn-text{font-size:12px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 12px;margin-top:8px;display:none}
+.warn-text.show{display:block}
+
+.section-title{font-size:15px;font-weight:700;color:#1b4332;margin-bottom:6px}
+.section-note{font-size:12px;color:#1e3f2d;background:#e8f5e9;padding:8px 12px;border-radius:10px;margin-bottom:12px;border-left:3px solid #2e8b57}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:500px){.grid{grid-template-columns:repeat(3,1fr)}}
+.pack-item{border:2px solid #bfe0cf;border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;background:linear-gradient(180deg,#ffffff,#f4faf7);display:flex;flex-direction:column;justify-content:space-between;transition:.15s}
+.pack-item.active{border-color:#2e8b57;background:#e4f4ec;box-shadow:0 4px 10px rgba(46,139,87,.2)}
+.pack-tag{font-size:10px;font-weight:600;color:#fff;background:linear-gradient(90deg,#2e8b57,#4caf50);padding:2px 8px;border-radius:8px;margin-bottom:4px;align-self:center}
+.pack-name{font-size:14px;font-weight:600;color:#1b4332}
+.pack-price{font-size:16px;font-weight:700;color:#1b5e20;margin-top:6px}
+
+.step-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.step-box{display:flex;align-items:flex-start;gap:12px;background:#f4faf7;border:1px solid #d4ece0;border-radius:14px;padding:12px}
+.step-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#2e8b57,#4caf50);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-info h4{font-size:14px;font-weight:700;color:#1b4332;margin:0 0 3px 0}
+.step-info p{font-size:12px;color:#3d6b52;margin:0;line-height:1.45}
+
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px 16px;box-shadow:0 -4px 15px rgba(46,139,87,.15);border-top:1.5px solid #bfe0cf;z-index:100}
+.bottom-inner{max-width:720px;margin:0 auto}
+.selected-summary{font-size:12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;font-weight:600;color:#1b4332}
+.btn-group{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:600;color:#fff;cursor:pointer}
+.btn-line{background:linear-gradient(135deg,#06c755,#05b34c)}
+.btn-fb{background:linear-gradient(135deg,#0084ff,#0066cc)}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-box">
+    <img src="logo.png.PNG" alt="JUMI Topup" onerror="this.style.display='none'">
+  </div>
+  <div class="header-text">
+    <h1>JUMI Topup &amp; Store</h1>
+    <p>บริการเติมเกมและสินค้าราคาถูก เข้าไว 5-15 นาที • ปลอดภัย 100%</p>
+  </div>
+</div>
+
+<div class="banner-wrap" id="banner-box" style="display:none">
+  <img src="" id="store-banner" class="banner-img" alt="JUMI Banner">
+</div>
+
+<div class="container">
+  <!-- หน้าแรก -->
+  <div id="home-page">
+    <div class="card">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 ค้นหาเกม, บัตรเติมเกม, เครือข่ายมือถือ, แอปพรีเมี่ยม..." oninput="filterMenu()">
+      </div>
+
+      <!-- หมวด 1: เติมเกม & บัตรเติมเกม -->
+      <div class="cat-section" data-cat="game">
+        <div class="cat-header">🎮 หมวดเติมเกม &amp; บัตรเติมเกม</div>
+        <div class="menu-grid">
+          <div class="game-card" data-keywords="mobile legends mlbb เพชร" onclick="openPage('mlbb-page')">
+            <div class="game-icon"><img src="mlbb.png.PNG" alt="Mobile Legends"></div>
+            <h3>Mobile Legends TH</h3>
+            <span>เติมเพชร • เข้าไว 5 นาที</span>
+          </div>
+
+          <div class="game-card" data-keywords="free fire ff เพชร uid" onclick="openPage('ff-page')">
+            <div class="game-icon"><img src="ff.PNG" alt="Free Fire"></div>
+            <h3>Free Fire</h3>
+            <span>เติมไว เพชรเข้าทันที • ใช้แค่ UID</span>
+          </div>
+
+          <div class="game-card" data-keywords="roblox robux โซนไทย gift card บัตร" onclick="openPage('robux-page')">
+            <div class="game-icon"><img src="robox.JPG" alt="Roblox Gift Card"></div>
+            <h3>Roblox Gift Card</h3>
+            <span>โซนไทย THB • บัตรเติม Robux</span>
+          </div>
+
+          <div class="game-card" data-keywords="riot valorant lol tft wild rift lor 2xko บัตร" onclick="openPage('riot-page')">
+            <div class="game-icon"><img src="riot.PNG" alt="Riot Prepaid Card"></div>
+            <h3>Riot Prepaid Card</h3>
+            <span>ใช้ได้ 6 เกม • ไอดีไทย</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- หมวด 2: แอปพรีเมี่ยม -->
+      <div class="cat-section" data-cat="app">
+        <div class="cat-header">✨ หมวดแอปพรีเมี่ยม</div>
+        <div class="menu-grid">
+          <div class="game-card" data-keywords="hbo max standard full hd" onclick="openPage('hbo-page')">
+            <div class="game-icon"><img src="hbo.PNG" alt="HBO Max"></div>
+            <h3>HBO Max</h3>
+            <span>Standard • Full HD</span>
+          </div>
+
+          <div class="game-card" data-keywords="disney plus disney+ standard" onclick="openPage('disney-page')">
+            <div class="game-icon"><img src="disney.PNG" alt="Disney+"></div>
+            <h3>Disney+</h3>
+            <span>Standard • มือถือ/iPad/เว็บ</span>
+          </div>
+
+          <div class="game-card" data-keywords="viu premium ซีรีส์" onclick="openPage('viu-page')">
+            <div class="game-icon"><img src="viu.PNG" alt="Viu Premium"></div>
+            <h3>Viu Premium</h3>
+            <span>ดูซีรีส์คมชัด • เข้าไว</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- หมวด 3: เติมเงินโทรศัพท์ -->
+      <div class="cat-section" data-cat="mobile">
+        <div class="cat-header">📱 หมวดเติมเงินโทรศัพท์</div>
+        <div class="menu-grid">
+          <div class="game-card" data-keywords="ais เติมเงิน มือถือ ลงท้าย 0" onclick="openPage('ais-page')">
+            <div class="game-icon"><img src="ais.JPG" alt="AIS"></div>
+            <h3>AIS</h3>
+            <span>ลงท้าย 0 เท่านั้น</span>
+          </div>
+
+          <div class="game-card" data-keywords="true truemove ทรู เติมเงิน มือถือ ลงท้าย 0 5" onclick="openPage('true-page')">
+            <div class="game-icon"><img src="true.JPG" alt="TrueMove H"></div>
+            <h3>TrueMove H</h3>
+            <span>ลงท้าย 0 หรือ 5</span>
+          </div>
+
+          <div class="game-card" data-keywords="dtac ดีแทค เติมเงิน มือถือ ลงท้าย 0" onclick="openPage('dtac-page')">
+            <div class="game-icon"><img src="dtac.JPG" alt="dtac"></div>
+            <h3>dtac</h3>
+            <span>ลงท้าย 0 เท่านั้น</span>
+          </div>
+
+          <div class="game-card" data-keywords="nt เติมเงิน มือถือ ลงท้าย 0" onclick="openPage('nt-page')">
+            <div class="game-icon"><img src="nt.PNG" alt="NT"></div>
+            <h3>NT</h3>
+            <span>ลงท้าย 0 เท่านั้น</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="empty-search" class="empty-search hidden">
+        ไม่พบรายการที่ค้นหา ลองพิมพ์ชื่อเกม เครือข่าย หรือแอปใหม่อีกครั้งนะครับ
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">✨ ขั้นตอนการสั่งซื้อง่ายๆ</div>
+      <div class="step-list">
+        <div class="step-box">
+          <div class="step-num">1</div>
+          <div class="step-info">
+            <h4>เลือกสินค้าและแพ็กเกจ</h4>
+            <p>เลือกบริการที่ต้องการ กรอกไอดีหรือเบอร์โทร และจิ้มเลือกแพ็กเกจหรือยอดเงิน</p>
+          </div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">2</div>
+          <div class="step-info">
+            <h4>กดสั่งซื้อผ่าน LINE หรือ Messenger</h4>
+            <p>ระบบจะสรุปยอดให้เอง สำหรับ Messenger กดวาง (Paste) ข้อความได้เลยน้าา</p>
+          </div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">3</div>
+          <div class="step-info">
+            <h4>ชำระเงิน รับของเข้าเกม/เบอร์</h4>
+            <p>พร้อมเพย์ / โอน / TrueMoney แอดมินส่ง QR ให้ ต้องการชำระช่องทางไหนแจ้งแอดมินได้เลย</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center">
+      <div class="section-title">💌 ติดต่อสอบถาม / แจ้งปัญหา</div>
+      <p style="font-size:12px;color:#3d6b52;margin-bottom:12px">เปิดให้บริการทุกวัน 10:00 - 24:00 น. ตอบไวใจดีค่า</p>
+      <div class="btn-group">
+        <button class="btn btn-line" onclick="quickChat('ติดต่อสอบถาม')">ทักแชต LINE</button>
+        <button class="btn btn-fb" onclick="quickFb()">ทักแชต Facebook</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MLBB -->
+  <div id="mlbb-page" class="hidden">
+    <button class="back-btn" onclick="openPage('home-page')">⬅️ กลับหน้าเลือกบริการ</button>
+    <div class="card">
+      <div class="game-title">
+        <div class="game-icon" style="margin:0;width:52px;height:52px"><img src="mlbb.png.PNG" alt="MLBB"></div>
+        <div>
+          <h2 style="font-size:18px;color:#1b4332">เติมเกม Mobile Legends TH</h2>
+          <span style="font-size:12px;color:#2e8b57">ใช้ User ID + Zone ID • ไม่ต้องใช้รหัสผ่าน</span>
+        </div>
+      </div>
+      <div class="input-group">
+        <div class="input-box"><label>User ID (เลขไอดี)</label><input type="number" id="uid" placeholder="เช่น 123456789"></div>
+        <div class="input-box"><label>Zone ID (ในวงเล็บ)</label><input type="number" id="zoneid" placeholder="เช่น 1234"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">🔥 แพ็กเติมครั้งแรก (ได้เพชรคูณ 2)</div>
+      <div class="section-note">* เช็กสิทธิ์ x2 ได้จากหน้าเติมเพชรในเกมน้า</div>
+      <div class="grid">
+        <div class="pack-item" onclick="selectPack(this,'55 เพชร (เติมครั้งแรก x2)',30)"><span class="pack-tag">โบนัส x2</span><div class="pack-name">55 เพชร (x2)</div><div class="pack-price">30.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'165 เพชร (เติมครั้งแรก x2)',85)"><span class="pack-tag">โบนัส x2</span><div class="pack-name">165 เพชร (x2)</div><div class="pack-price">85.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'275 เพชร (เติมครั้งแรก x2)',135)"><span class="pack-tag">โบนัส x2</span><div class="pack-name">275 เพชร (x2)</div><div class="pack-price">135.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'565 เพชร (เติมครั้งแรก x2)',265)"><span class="pack-tag">โบนัส x2</span><div class="pack-name">565 เพชร (x2)</div><div class="pack-price">265.-</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">💎 แพ็กเกจเพชร &amp; บัตรผ่านปกติ</div>
+      <div class="grid">
+        <div class="pack-item" onclick="selectPack(this,'บัตรผ่านรายสัปดาห์',55)"><span class="pack-tag">ยอดฮิต</span><div class="pack-name">บัตรผ่านรายสัปดาห์</div><div class="pack-price">55.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'ทไวไลท์พาส',280)"><span class="pack-tag">บัตรผ่าน</span><div class="pack-name">ทไวไลท์พาส</div><div class="pack-price">280.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'86 เพชร',45)"><div class="pack-name">86 เพชร</div><div class="pack-price">45.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'172 เพชร',87)"><div class="pack-name">172 เพชร</div><div class="pack-price">87.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'257 เพชร',130)"><div class="pack-name">257 เพชร</div><div class="pack-price">130.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'706 เพชร',340)"><div class="pack-name">706 เพชร</div><div class="pack-price">340.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'2,195 เพชร',1030)"><div class="pack-name">2,195 เพชร</div><div class="pack-price">1,030.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'3,688 เพชร',1670)"><div class="pack-name">3,688 เพชร</div><div class="pack-price">1,670.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'5,532 เพชร',2500)"><div class="pack-name">5,532 เพชร</div><div class="pack-price">2,500.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'9,288 เพชร',4200)"><div class="pack-name">9,288 เพชร</div><div class="pack-price">4,200.-</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Free Fire -->
+  <div id="ff-page" class="hidden">
+    <button class="back-btn" onclick="openPage('home-page')">⬅️ กลับหน้าเลือกบริการ</button>
+    <div class="card">
+      <div class="game-title">
+        <div class="game-icon" style="margin:0;width:52px;height:52px"><img src="ff.PNG" alt="Free Fire"></div>
+        <div>
+          <h2 style="font-size:18px;color:#1b4332">เติมเกม Free Fire</h2>
+          <span style="font-size:12px;color:#2e8b57">เติมไว เพชรเข้าทันที • ใช้แค่ UID</span>
+        </div>
+      </div>
+      <div class="input-group" style="grid-template-columns:1fr">
+        <div class="input-box">
+          <label>UID (เลขไอดีเกม Free Fire)</label>
+          <input type="number" id="ff-uid" placeholder="เช่น 1234567890">
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">💎 แพ็กเกจเพชร Free Fire</div>
+      <div class="grid">
+        <div class="pack-item" onclick="selectPack(this,'33 เพชร',11)"><div class="pack-name">33 เพชร</div><div class="pack-price">11.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'68 เพชร',20)"><div class="pack-name">68 เพชร</div><div class="pack-price">20.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'172 เพชร',50)"><div class="pack-name">172 เพชร</div><div class="pack-price">50.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'310 เพชร',90)"><div class="pack-name">310 เพชร</div><div class="pack-price">90.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'517 เพชร',145)"><div class="pack-name">517 เพชร</div><div class="pack-price">145.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'690 เพชร',195)"><div class="pack-name">690 เพชร</div><div class="pack-price">195.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'1,052 เพชร',295)"><div class="pack-name">1,052 เพชร</div><div class="pack-price">295.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'1,801 เพชร',485)"><div class="pack-name">1,801 เพชร</div><div class="pack-price">485.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'3,698 เพชร',960)"><div class="pack-name">3,698 เพชร</div><div class="pack-price">960.-</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">🎫 บัตรสมาชิก &amp; บัตรเปลี่ยนชื่อ</div>
+      <div class="grid">
+        <div class="pack-item" onclick="selectPack(this,'บัตรรายสัปดาห์มินิ',35)"><div class="pack-name">บัตรรายสัปดาห์มินิ</div><div class="pack-price">35.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'บัตรรายสัปดาห์',65)"><span class="pack-tag">ยอดฮิต</span><div class="pack-name">บัตรรายสัปดาห์</div><div class="pack-price">65.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'บูย่าห์พาส',90)"><div class="pack-name">บูย่าห์พาส</div><div class="pack-price">90.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'บัตรสมาชิกรายเดือน',295)"><div class="pack-name">บัตรสมาชิกรายเดือน</div><div class="pack-price">295.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'บัตรเปลี่ยนชื่อ',45)"><div class="pack-name">บัตรเปลี่ยนชื่อ</div><div class="pack-price">45.-</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Roblox Gift Card -->
+  <div id="robux-page" class="hidden">
+    <button class="back-btn" onclick="openPage('home-page')">⬅️ กลับหน้าเลือกบริการ</button>
+    <div class="card">
+      <div class="game-title">
+        <div class="game-icon" style="margin:0;width:52px;height:52px"><img src="robox.JPG" alt="Roblox Gift Card"></div>
+        <div>
+          <h2 style="font-size:18px;color:#1b4332">Roblox Gift Card</h2>
+          <span style="font-size:12px;color:#2e8b57">โซนไทย THB</span>
+        </div>
+      </div>
+      <div class="info-box">📌 <b>รายละเอียด:</b> โซนไทย THB</div>
+    </div>
+    <div class="card">
+      <div class="section-title">🎟️ เลือกบัตร Roblox Gift Card</div>
+      <div class="grid">
+        <div class="pack-item" onclick="selectPack(this,'บัตร 300 THB (โซนไทย)',285)">
+          <div class="pack-name">บัตร 300</div>
+          <div class="pack-price">285.-</div>
+        </div>
+        <div class="pack-item" onclick="selectPack(this,'บัตร 750 THB (โซนไทย)',700)">
+          <span class="pack-tag">คุ้มกว่า</span>
+          <div class="pack-name">บัตร 750</div>
+          <div class="pack-price">700.-</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Riot Prepaid Card -->
+  <div id="riot-page" class="hidden">
+    <button class="back-btn" onclick="openPage('home-page')">⬅️ กลับหน้าเลือกบริการ</button>
+    <div class="card">
+      <div class="game-title">
+        <div class="game-icon" style="margin:0;width:52px;height:52px"><img src="riot.PNG" alt="Riot Prepaid Card"></div>
+        <div>
+          <h2 style="font-size:18px;color:#1b4332">Riot Prepaid Card</h2>
+          <span style="font-size:12px;color:#2e8b57">ใช้ได้เฉพาะไอดีไทย</span>
+        </div>
+      </div>
+      <div class="info-box">
+        📌 <b>รายละเอียด:</b> ใช้ได้ 6 เกม ; Valorant / LoL / TFT / Wild Rift / LoR / 2XKO ใช้ได้เฉพาะไอดีไทย
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">🎟️ เลือกบัตร Riot Prepaid Card</div>
+      <div class="grid">
+        <div class="pack-item" onclick="selectPack(this,'บัตร 139 (ไอดีไทย)',125)"><div class="pack-name">บัตร 139</div><div class="pack-price">125.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'บัตร 279 (ไอดีไทย)',250)"><div class="pack-name">บัตร 279</div><div class="pack-price">250.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'บัตร 559 (ไอดีไทย)',500)"><div class="pack-name">บัตร 559</div><div class="pack-price">500.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'บัตร 979 (ไอดีไทย)',880)"><div class="pack-name">บัตร 979</div><div class="pack-price">880.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'บัตร 1400 (ไอดีไทย)',1260)"><div class="pack-name">บัตร 1400</div><div class="pack-price">1,260.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'บัตร 2800 (ไอดีไทย)',2510)"><div class="pack-name">บัตร 2800</div><div class="pack-price">2,510.-</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HBO Max -->
+  <div id="hbo-page" class="hidden">
+    <button class="back-btn" onclick="openPage('home-page')">⬅️ กลับหน้าเลือกบริการ</button>
+    <div class="card">
+      <div class="game-title">
+        <div class="game-icon" style="margin:0;width:52px;height:52px"><img src="hbo.PNG" alt="HBO Max"></div>
+        <div>
+          <h2 style="font-size:18px;color:#1b4332">HBO Max</h2>
+          <span style="font-size:12px;color:#2e8b57">แพ็ก Standard • สตรีมคมชัดระดับ Full HD</span>
+        </div>
+      </div>
+      <div class="info-box">
+        📌 <b>รายละเอียด:</b> แพ็ก Standard สตรีมคมชัดระดับ Full HD ไม่มีโฆษณาคั่น (ในบางคอนเทนต์) • กดเลือกวันแล้วสั่งซื้อได้เลยค่ะ
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">🎬 เลือกจำนวนวัน HBO Max</div>
+      <div class="grid">
+        <div class="pack-item" onclick="selectPack(this,'3 วัน',15)"><div class="pack-name">3 วัน</div><div class="pack-price">15.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'7 วัน',25)"><div class="pack-name">7 วัน</div><div class="pack-price">25.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'15 วัน',39)"><div class="pack-name">15 วัน</div><div class="pack-price">39.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'30 วัน',59)"><span class="pack-tag">คุ้มสุด</span><div class="pack-name">30 วัน</div><div class="pack-price">59.-</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Disney+ -->
+  <div id="disney-page" class="hidden">
+    <button class="back-btn" onclick="openPage('home-page')">⬅️ กลับหน้าเลือกบริการ</button>
+    <div class="card">
+      <div class="game-title">
+        <div class="game-icon" style="margin:0;width:52px;height:52px"><img src="disney.PNG" alt="Disney+"></div>
+        <div>
+          <h2 style="font-size:18px;color:#1b4332">Disney+</h2>
+          <span style="font-size:12px;color:#2e8b57">แพ็กเกจมาตรฐาน • คมชัด Full HD</span>
+        </div>
+      </div>
+      <div class="info-box">
+        📌 <b>รายละเอียด:</b> แพ็กเกจมาตรฐาน • คมชัด Full HD ล็อกอินผ่านโทรศัพท์ ไอแพด เว็บไซต์ (ไม่รองรับทีวี) • กดเลือกวันแล้วสั่งซื้อได้เลยค่ะ
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">🏰 เลือกจำนวนวัน Disney+</div>
+      <div class="grid">
+        <div class="pack-item" onclick="selectPack(this,'3 วัน',15)"><div class="pack-name">3 วัน</div><div class="pack-price">15.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'7 วัน',25)"><div class="pack-name">7 วัน</div><div class="pack-price">25.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'15 วัน',35)"><div class="pack-name">15 วัน</div><div class="pack-price">35.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'30 วัน',59)"><span class="pack-tag">คุ้มสุด</span><div class="pack-name">30 วัน</div><div class="pack-price">59.-</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Viu -->
+  <div id="viu-page" class="hidden">
+    <button class="back-btn" onclick="openPage('home-page')">⬅️ กลับหน้าเลือกบริการ</button>
+    <div class="card">
+      <div class="game-title">
+        <div class="game-icon" style="margin:0;width:52px;height:52px"><img src="viu.PNG" alt="Viu"></div>
+        <div>
+          <h2 style="font-size:18px;color:#1b4332">Viu Premium</h2>
+          <span style="font-size:12px;color:#2e8b57">ดูซีรีส์คมชัด • กดเลือกวันแล้วสั่งซื้อได้เลยค่ะ</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">💛 เลือกจำนวนวัน Viu Premium</div>
+      <div class="grid">
+        <div class="pack-item" onclick="selectPack(this,'1 วัน',5)"><div class="pack-name">1 วัน</div><div class="pack-price">5.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'3 วัน',8)"><div class="pack-name">3 วัน</div><div class="pack-price">8.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'7 วัน',12)"><div class="pack-name">7 วัน</div><div class="pack-price">12.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'30 วัน',22)"><span class="pack-tag">คุ้มสุด</span><div class="pack-name">30 วัน</div><div class="pack-price">22.-</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- เติมเงินมือถือ Template Pages -->
+  <div id="ais-page" class="hidden"></div>
+  <div id="true-page" class="hidden"></div>
+  <div id="dtac-page" class="hidden"></div>
+  <div id="nt-page" class="hidden"></div>
+</div>
+
+<div class="bottom-bar hidden" id="order-bar">
+  <div class="bottom-inner">
+    <div class="selected-summary">
+      <span id="summary-text">ยังไม่ได้เลือกแพ็กเกจน้า</span>
+      <span id="summary-price" style="color:#1b5e20"></span>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-line" onclick="orderLine()">สั่งซื้อทาง LINE</button>
+      <button class="btn btn-fb" onclick="orderMessenger()">สั่งซื้อทาง Messenger</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const LINE_ID = "@777xmanj";
+const FB_USER = "JUMI.Store1";
+const BANNER_URL = "banner.png.PNG";
+
+if (BANNER_URL) {
+  document.getElementById('store-banner').src = BANNER_URL;
+  document.getElementById('banner-box').style.display = 'block';
+}
+
+const MOBILE_CONFIG = {
+  'ais-page':  { name: 'AIS',        img: 'ais.JPG',  allowFive: false, ruleText: 'กรุณาเติมลงท้ายด้วยเลข 0 เท่านั้น (ไม่มีค่าบริการ)' },
+  'true-page': { name: 'TrueMove H', img: 'true.JPG', allowFive: true,  ruleText: 'กรุณาเติมลงท้ายด้วยเลข 0 หรือเลข 5 เท่านั้น (ไม่มีค่าบริการ)' },
+  'dtac-page': { name: 'dtac',       img: 'dtac.JPG', allowFive: false, ruleText: 'กรุณาเติมลงท้ายด้วยเลข 0 เท่านั้น (ไม่มีค่าบริการ)' },
+  'nt-page':   { name: 'NT',         img: 'nt.PNG',   allowFive: false, ruleText: 'กรุณาเติมลงท้ายด้วยเลข 0 เท่านั้น (ไม่มีค่าบริการ)' }
+};
+
+// สร้างหน้าเติมเงินมือถืออัตโนมัติ
+Object.entries(MOBILE_CONFIG).forEach(([pageId, cfg]) => {
+  const el = document.getElementById(pageId);
+  if (!el) return;
+  const suffixMsg = cfg.allowFive
+    ? 'กรุณาเติมลงท้ายด้วยเลข 0 หรือ 5 ค่ะ'
+    : 'กรุณาเติมลงท้ายด้วยเลข 0 ค่ะ';
+
+  el.innerHTML = `
+    <button class="back-btn" onclick="openPage('home-page')">⬅️ กลับหน้าเลือกบริการ</button>
+    <div class="card">
+      <div class="game-title">
+        <div class="game-icon" style="margin:0;width:52px;height:52px"><img src="${cfg.img}" alt="${cfg.name}"></div>
+        <div>
+          <h2 style="font-size:18px;color:#1b4332">เติมเงินมือถือ ${cfg.name}</h2>
+          <span style="font-size:12px;color:#2e8b57">${cfg.ruleText}</span>
+        </div>
+      </div>
+      <div class="input-group" style="grid-template-columns:1fr">
+        <div class="input-box">
+          <label>เบอร์โทรศัพท์ที่ต้องการเติม</label>
+          <input type="tel" id="phone-${pageId}" maxlength="10" inputmode="numeric" placeholder="เช่น 0812345678">
+        </div>
+      </div>
+      <div class="info-box">📌 <b>เงื่อนไข:</b> ${cfg.ruleText}</div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">💰 กรอกยอดเงินที่ต้องการเติม</div>
+      <div class="input-box">
+        <label>ยอดเงิน (บาท) — ไม่มีค่าบริการ</label>
+        <input type="number" id="amount-${pageId}" min="10" step="1" inputmode="numeric" placeholder="${cfg.allowFive ? 'เช่น 50, 55, 100' : 'เช่น 50, 100, 300'}" oninput="validateMobileAmount('${pageId}')">
+      </div>
+      <div id="warn-${pageId}" class="warn-text">⚠️ ${suffixMsg}</div>
+    </div>
+  `;
+});
+
+const ALL_PAGES = [
+  'home-page', 'mlbb-page', 'ff-page', 'robux-page', 'riot-page',
+  'hbo-page', 'disney-page', 'viu-page', 'ais-page', 'true-page', 'dtac-page', 'nt-page'
+];
+
+let selectedPacks = [];
+let currentGame = 'home-page';
+
+function isMobilePage(pageId) {
+  return Boolean(MOBILE_CONFIG[pageId]);
+}
+
+function isValidMobileAmount(pageId, rawVal) {
+  const cfg = MOBILE_CONFIG[pageId];
+  if (!cfg) return false;
+  const trimmed = String(rawVal || '').trim();
+  if (!/^\d+$/.test(trimmed)) return false;
+  const num = Number(trimmed);
+  if (num <= 0) return false;
+  const lastDigit = trimmed.slice(-1);
+  return cfg.allowFive ? (lastDigit === '0' || lastDigit === '5') : (lastDigit === '0');
+}
+
+function validateMobileAmount(pageId) {
+  const input = document.getElementById(`amount-${pageId}`);
+  const warn = document.getElementById(`warn-${pageId}`);
+  if (!input || !warn) return;
+
+  const val = input.value.trim();
+  if (!val) {
+    warn.classList.remove('show');
+    updateBottomSummary(null, 0);
+    return;
+  }
+
+  if (!isValidMobileAmount(pageId, val)) {
+    warn.classList.add('show');
+    updateBottomSummary('ยอดเงินยังไม่ตรงเงื่อนไข', '');
+  } else {
+    warn.classList.remove('show');
+    const amount = Number(val);
+    updateBottomSummary(`เติมเงิน ${MOBILE_CONFIG[pageId].name} ${amount} บาท`, `${amount} บาท`);
+  }
+}
+
+function updateBottomSummary(text, priceText) {
+  const textEl = document.getElementById('summary-text');
+  const priceEl = document.getElementById('summary-price');
+  if (!text) {
+    textEl.innerText = 'ยังไม่ได้เลือกแพ็กเกจน้า';
+    priceEl.innerText = '';
+  } else {
+    textEl.innerText = text;
+    priceEl.innerText = priceText === '' ? '' : priceText;
+  }
+}
+
+function openPage(pageId) {
+  currentGame = pageId;
+  selectedPacks = [];
+  document.querySelectorAll('.pack-item').forEach(e => e.classList.remove('active'));
+  updateBottomSummary(null, '');
+
+  // ล้างค่าช่องกรอกเมื่อกลับหน้าหลักหรือเปลี่ยนหน้า
+  ['uid', 'zoneid', 'ff-uid'].forEach(id => {
+    const inp = document.getElementById(id);
+    if (inp) inp.value = '';
+  });
+  Object.keys(MOBILE_CONFIG).forEach(mId => {
+    const p = document.getElementById(`phone-${mId}`);
+    const a = document.getElementById(`amount-${mId}`);
+    const w = document.getElementById(`warn-${mId}`);
+    if (p) p.value = '';
+    if (a) a.value = '';
+    if (w) w.classList.remove('show');
+  });
+
+  ALL_PAGES.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('hidden', id !== pageId);
+  });
+
+  const orderBar = document.getElementById('order-bar');
+  if (pageId === 'home-page') {
+    orderBar.classList.add('hidden');
+  } else {
+    orderBar.classList.remove('hidden');
+  }
+  window.scrollTo(0, 0);
+}
+
+function selectPack(el, n, p) {
+  const idx = selectedPacks.findIndex(item => item.name === n);
+  if (idx > -1) {
+    selectedPacks.splice(idx, 1);
+    el.classList.remove('active');
+  } else {
+    selectedPacks.push({ name: n, price: Number(p) });
+    el.classList.add('active');
+  }
+
+  if (selectedPacks.length === 0) {
+    updateBottomSummary(null, '');
+  } else {
+    const names = selectedPacks.map(item => item.name).join(' + ');
+    const total = selectedPacks.reduce((sum, item) => sum + item.price, 0);
+    updateBottomSummary(`เลือก (${selectedPacks.length}): ${names}`, `${total} บาท`);
+  }
+}
+
+function getMsg() {
+  if (isMobilePage(currentGame)) {
+    const cfg = MOBILE_CONFIG[currentGame];
+    const phone = (document.getElementById(`phone-${currentGame}`)?.value || '').trim();
+    const amountRaw = (document.getElementById(`amount-${currentGame}`)?.value || '').trim();
+
+    if (!phone || phone.length < 9) {
+      alert('🌸 กรุณากรอกเบอร์โทรศัพท์ให้ครบก่อนสั่งซื้อน้า');
+      document.getElementById(`phone-${currentGame}`)?.focus();
+      return null;
+    }
+    if (!isValidMobileAmount(currentGame, amountRaw)) {
+      const msg = cfg.allowFive
+        ? '🌸 กรุณาเติมลงท้ายด้วยเลข 0 หรือ 5 ค่ะ'
+        : '🌸 กรุณาเติมลงท้ายด้วยเลข 0 ค่ะ';
+      alert(msg);
+      document.getElementById(`amount-${currentGame}`)?.focus();
+      return null;
+    }
+    const amount = Number(amountRaw);
+    return `สวัสดี สนใจเติมเงินมือถือ ${cfg.name}\n📱 เบอร์โทร : ${phone}\n💰 ยอดเงิน : ${amount} บาท (ไม่มีค่าบริการ)`;
+  }
+
+  if (selectedPacks.length === 0) {
+    alert('🌸 กรุณาจิ้มแพ็กเกจที่ต้องการก่อนน้า');
+    return null;
+  }
+
+  const names = selectedPacks.map(item => item.name).join(' + ');
+  const total = selectedPacks.reduce((sum, item) => sum + item.price, 0);
+
+  if (currentGame === 'robux-page') {
+    return `สวัสดี สนใจ Roblox Gift Card (โซนไทย THB)\n📦 รายการ : ${names}\n💰 ราคารวม : ${total} บาท`;
+  }
+  if (currentGame === 'riot-page') {
+    return `สวัสดี สนใจ Riot Prepaid Card (ไอดีไทย)\n📦 รายการ : ${names}\n💰 ราคารวม : ${total} บาท`;
+  }
+  if (currentGame === 'hbo-page') {
+    return `สวัสดี สนใจเช่าแอป HBO Max (Standard)\n📦 แพ็กเกจ : ${names}\n💰 ราคารวม : ${total} บาท`;
+  }
+  if (currentGame === 'disney-page') {
+    return `สวัสดี สนใจเช่าแอป Disney+ (Standard)\n📦 แพ็กเกจ : ${names}\n💰 ราคารวม : ${total} บาท`;
+  }
+  if (currentGame === 'viu-page') {
+    return `สวัสดี สนใจเช่าแอป Viu Premium\n📦 แพ็กเกจ : ${names}\n💰 ราคารวม : ${total} บาท`;
+  }
+  if (currentGame === 'ff-page') {
+    const ffUid = (document.getElementById('ff-uid')?.value || '').trim();
+    if (!ffUid) {
+      alert('🌸 กรุณากรอก UID เกม Free Fire ก่อนสั่งซื้อน้า');
+      document.getElementById('ff-uid')?.focus();
+      return null;
+    }
+    return `สวัสดี สนใจเติมเกม Free Fire\n📦 แพ็กเกจ : ${names}\n💰 ราคารวม : ${total} บาท\n🆔 UID : ${ffUid}`;
+  }
+
+  const u = (document.getElementById('uid')?.value || '').trim();
+  const z = (document.getElementById('zoneid')?.value || '').trim();
+  if (!u) {
+    alert('🌸 กรุณากรอก User ID (เลขไอดี) ก่อนสั่งซื้อน้า');
+    document.getElementById('uid')?.focus();
+    return null;
+  }
+  if (!z) {
+    alert('🌸 กรุณากรอก Zone ID (เลขในวงเล็บ) ก่อนสั่งซื้อน้า');
+    document.getElementById('zoneid')?.focus();
+    return null;
+  }
+  return `สวัสดี สนใจเติมเกม Mobile Legends\n📦 แพ็กเกจ : ${names}\n💰 ราคารวม : ${total} บาท\n🆔 User ID : ${u}\n🌐 Zone ID : ${z}`;
+}
+
+function orderLine() {
+  const m = getMsg();
+  if (!m) return;
+  const url = 'https://line.me/R/oaMessage/' + encodeURIComponent(LINE_ID) + '/?' + encodeURIComponent(m);
+  window.location.href = url;
+}
+
+function orderMessenger() {
+  const m = getMsg();
+  if (!m) return;
+  const url = 'https://m.me/' + FB_USER;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(m).catch(() => {});
+  }
+  alert("คัดลอกออเดอร์ให้แล้ว! กด 'วาง (Paste)' ในแชตเพจเพื่อส่งบิลได้เลยน้า 💖");
+  window.location.href = url;
+}
+
+function quickChat(topic) {
+  const msg = 'สวัสดี สนใจสอบถาม';
+  const url = 'https://line.me/R/oaMessage/' + encodeURIComponent(LINE_ID) + '/?' + encodeURIComponent(msg);
+  window.location.href = url;
+}
+
+function quickFb() {
+  window.location.href = 'https://m.me/' + FB_USER;
+}
+
+function filterMenu() {
+  const input = document.getElementById('searchInput');
+  const homePage = document.getElementById('home-page');
+  const emptyEl = document.getElementById('empty-search');
+  if (!input || !homePage) return;
+
+  const q = input.value.trim().toLowerCase();
+  let totalVisibleCards = 0;
+
+  homePage.querySelectorAll('.cat-section').forEach(sec => {
+    const headerText = (sec.querySelector('.cat-header')?.textContent || '').toLowerCase();
+    const catMatch = Boolean(q) && headerText.includes(q);
+    const cards = Array.from(sec.querySelectorAll('.game-card'));
+    let visibleInCat = 0;
+
+    cards.forEach(card => {
+      const text = (card.textContent || '').toLowerCase();
+      const kw = (card.dataset.keywords || '').toLowerCase();
+      const match = !q || catMatch || text.includes(q) || kw.includes(q);
+      card.classList.toggle('hidden', !match);
+      if (match) visibleInCat++;
+    });
+
+    const showSec = !q || visibleInCat > 0;
+    sec.classList.toggle('hidden', !showSec);
+    totalVisibleCards += visibleInCat;
+  });
+
+  if (emptyEl) {
+    emptyEl.classList.toggle('hidden', !(q && totalVisibleCards === 0));
+  }
+}
+</script>
+</body>
+</html>
