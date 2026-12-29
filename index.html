@@ -12,13 +12,14 @@
 <meta property="og:title" content="JUMI Topup & Store">
 <meta property="og:description" content="เติมเกม บัตรเติมเกม เครือข่ายมือถือ และแอปพรีเมี่ยม">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://jumitopupstore.jumi-store.workers.dev/">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Prompt',sans-serif}
 body{background:#f2f8f5;color:#1e3f2d;padding-bottom:130px}
 
-.header{background:linear-gradient(135deg,#0f4c29,#2e8b57,#4caf50);color:#fff;padding:18px 16px;border-bottom:4px solid #d4af37;box-shadow:0 4px 12px rgba(15,76,41,.3);display:flex;align-items:center;justify-content:center;gap:14px}
-.logo-box{width:60px;height:60px;border-radius:14px;background:rgba(255,255,255,.25);border:2px solid #fff;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+/* ตัวเลือก 1: เขียวสดใสขึ้น (แนะนำก่อนเลย) */
+.header{background:linear-gradient(135deg,#1b6b3e,#3fa36b,#1b6b3e);color:#fff;padding:18px 16px;border-bottom:4px solid #0f4c29;box-shadow:0 4px 12px rgba(15,76,41,.25);display:flex;align-items:center;justify-content:center;gap:14px}
+.logo-box{width:60px;height:60px;border-radius:14px;background:rgba(255,255,255,.25);border:1.5px solid #0f4c29;outline:1px solid rgba(255,255,255,.35);outline-offset:-3px;box-shadow:0 3px 10px rgba(15,76,41,.35);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .logo-box img{width:100%;height:100%;object-fit:cover}
 .header-text h1{font-size:22px;color:#fff;line-height:1.2}
 .header-text p{font-size:13px;color:#e8f5e9;margin-top:4px}
@@ -30,8 +31,8 @@ body{background:#f2f8f5;color:#1e3f2d;padding-bottom:130px}
 .card{background:#fff;border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 4px 15px rgba(46,139,87,.1);border:1.5px solid #d4ece0}
 
 .search-wrap{margin-bottom:14px}
-.search-input{width:100%;padding:12px 16px;border:2px solid #c8e6c9;border-radius:14px;font-size:14px;background:#fff;outline:none;transition:.2s;color:#1b4332}
-.search-input:focus{border-color:#2e8b57;box-shadow:0 0 0 3px rgba(46,139,87,.15)}
+.search-input{width:100%;padding:12px 16px;border:2px solid #0f4c29;border-radius:14px;font-size:14px;background:#fff;outline:none;transition:.2s;color:#1b4332}
+.search-input:focus{border-color:#0f4c29;box-shadow:0 0 0 3px rgba(46,139,87,.15)}
 
 .cat-section{margin-bottom:18px}
 .cat-header{font-size:15px;font-weight:700;color:#1e3f2d;background:#e8f5e9;padding:9px 14px;border-radius:12px;border-left:4px solid #2e8b57;margin-bottom:10px;display:flex;align-items:center;gap:6px}
@@ -41,7 +42,7 @@ body{background:#f2f8f5;color:#1e3f2d;padding-bottom:130px}
 
 .game-card{background:linear-gradient(180deg,#ffffff,#f2f9f5);border:2px solid #bfe0cf;border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer;transition:.2s;min-width:0}
 .game-card:hover{transform:translateY(-3px);border-color:#2e8b57;box-shadow:0 6px 14px rgba(46,139,87,.2)}
-.game-icon{width:64px;height:64px;border-radius:16px;margin:0 auto 8px;background:linear-gradient(135deg,#2e8b57,#81c784);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.1)}
+.game-icon{width:64px;height:64px;border-radius:16px;margin:0 auto 8px;background:linear-gradient(135deg,#0f4c29,#2e8b57);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid #0f4c29;box-shadow:0 3px 10px rgba(15,76,41,.28)}
 .game-icon img{width:100%;height:100%;object-fit:cover}
 .game-card h3{font-size:15px;color:#1b4332;font-weight:700}
 .game-card span{font-size:11px;color:#2e8b57;font-weight:500;display:block;margin-top:2px}
@@ -92,6 +93,33 @@ body{background:#f2f8f5;color:#1e3f2d;padding-bottom:130px}
 #searchInput::-webkit-search-results-button,
 #searchInput::-webkit-search-results-decoration{-webkit-appearance:none;appearance:none}
 #clearSearchBtn{position:absolute;right:12px;border:0;background:transparent;color:#2563eb;font-size:13px;font-weight:600;line-height:1;padding:6px 4px;cursor:pointer}
+.pack-price-wrap{margin-top:6px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.price-row{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:nowrap}
+.price-old{font-size:11px !important;color:#888 !important;text-decoration:line-through !important;font-weight:500 !important;white-space:nowrap}
+.price-sale{font-size:16px !important;font-weight:700 !important;color:#1b5e20 !important;line-height:1.1;white-space:nowrap}
+.sale-badge{font-size:9px !important;font-weight:700 !important;color:#fff !important;background:#dc2626 !important;padding:1px 6px;border-radius:999px;line-height:1.35;white-space:nowrap}
+input[type="text"],
+input[type="tel"],
+input[type="number"],
+input[type="email"],
+select,
+textarea {
+  border: 2px solid #0f4c29 !important;
+  box-shadow: 0 3px 10px rgba(15, 76, 41, .12) !important;
+}
+
+input[type="text"]:focus,
+input[type="tel"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+  border-color: #0f4c29 !important;
+  box-shadow: 0 0 0 3px rgba(15, 76, 41, .22) !important;
+  outline: none !important;
+}
+.game-card{position:relative}
+.card-sale-badge{position:absolute;top:8px;right:8px;background:#dc2626;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;line-height:1.3;box-shadow:0 2px 6px rgba(220,38,38,.35);z-index:2}
 </style>
 </head>
 <body>
@@ -138,11 +166,12 @@ body{background:#f2f8f5;color:#1e3f2d;padding-bottom:130px}
       <div class="cat-section" data-cat="game">
         <div class="cat-header">🎮 หมวดเติมเกม &amp; บัตรเติมเกม</div>
         <div class="menu-grid">
-          <div class="game-card" data-keywords="mobile legends mlbb เพชร" onclick="openPage('mlbb-page')">
-            <div class="game-icon"><img src="mlbb.png.PNG" alt="Mobile Legends"></div>
-            <h3>Mobile Legends TH</h3>
-            <span>เติมเพชร • เข้าไว 5 นาที</span>
-          </div>
+        <div class="game-card" data-keywords="mobile legends mlbb เพชร" onclick="openPage('mlbb-page')">
+              <div class="card-sale-badge">ลดราคา</div>
+              <div class="game-icon"><img src="mlbb.png.PNG" alt="Mobile Legends"></div>
+              <h3>Mobile Legends TH</h3>
+              <span>เติมเพชร • เข้าไว 5 นาที</span>
+            </div>
 
           <div class="game-card" data-keywords="free fire ff เพชร uid" onclick="openPage('ff-page')">
             <div class="game-icon"><img src="ff.PNG" alt="Free Fire"></div>
@@ -159,7 +188,7 @@ body{background:#f2f8f5;color:#1e3f2d;padding-bottom:130px}
           <div class="game-card" data-keywords="riot valorant lol tft wild rift lor 2xko บัตร" onclick="openPage('riot-page')">
             <div class="game-icon"><img src="riot.PNG" alt="Riot Prepaid Card"></div>
             <h3>Riot Prepaid Card</h3>
-            <span>ใช้ได้ 6 เกม • ไอดีไทย</span>
+            <span>6 เกม • ไอดีไทย</span>
           </div>
         </div>
       </div>
@@ -277,7 +306,7 @@ body{background:#f2f8f5;color:#1e3f2d;padding-bottom:130px}
       </div>
     </div>
     <div class="card">
-      <div class="section-title">🔥 แพ็กเติมครั้งแรก (ได้เพชรคูณ 2)</div>
+      <div class="section-title">🔥 เติมครั้งแรก (ได้เพชรคูณ 2)</div>
       <div class="section-note">* เช็กสิทธิ์ x2 ได้จากหน้าเติมเพชรในเกมน้า</div>
       <div class="grid">
         <div class="pack-item" onclick="selectPack(this,'55 เพชร (เติมครั้งแรก x2)',30)"><span class="pack-tag">โบนัส x2</span><div class="pack-name">55 เพชร (x2)</div><div class="pack-price">30.-</div></div>
@@ -287,18 +316,57 @@ body{background:#f2f8f5;color:#1e3f2d;padding-bottom:130px}
       </div>
     </div>
     <div class="card">
-      <div class="section-title">💎 แพ็กเกจเพชร &amp; บัตรผ่านปกติ</div>
+      <div class="section-title">💎 แพ็กเกจเพชร &amp; บัตรผ่าน</div>
       <div class="grid">
         <div class="pack-item" onclick="selectPack(this,'บัตรผ่านรายสัปดาห์',55)"><span class="pack-tag">ยอดฮิต</span><div class="pack-name">บัตรผ่านรายสัปดาห์</div><div class="pack-price">55.-</div></div>
         <div class="pack-item" onclick="selectPack(this,'ทไวไลท์พาส',280)"><span class="pack-tag">บัตรผ่าน</span><div class="pack-name">ทไวไลท์พาส</div><div class="pack-price">280.-</div></div>
         <div class="pack-item" onclick="selectPack(this,'86 เพชร',45)"><div class="pack-name">86 เพชร</div><div class="pack-price">45.-</div></div>
         <div class="pack-item" onclick="selectPack(this,'172 เพชร',87)"><div class="pack-name">172 เพชร</div><div class="pack-price">87.-</div></div>
         <div class="pack-item" onclick="selectPack(this,'257 เพชร',130)"><div class="pack-name">257 เพชร</div><div class="pack-price">130.-</div></div>
-        <div class="pack-item" onclick="selectPack(this,'706 เพชร',340)"><div class="pack-name">706 เพชร</div><div class="pack-price">340.-</div></div>
-        <div class="pack-item" onclick="selectPack(this,'2,195 เพชร',1030)"><div class="pack-name">2,195 เพชร</div><div class="pack-price">1,030.-</div></div>
-        <div class="pack-item" onclick="selectPack(this,'3,688 เพชร',1670)"><div class="pack-name">3,688 เพชร</div><div class="pack-price">1,670.-</div></div>
-        <div class="pack-item" onclick="selectPack(this,'5,532 เพชร',2500)"><div class="pack-name">5,532 เพชร</div><div class="pack-price">2,500.-</div></div>
-        <div class="pack-item" onclick="selectPack(this,'9,288 เพชร',4200)"><div class="pack-name">9,288 เพชร</div><div class="pack-price">4,200.-</div></div>
+        <div class="pack-item" onclick="selectPack(this,'706 เพชร',335)">
+  <div class="pack-name">706 เพชร</div>
+  <div class="pack-price-wrap">
+    <span class="price-old">340.-</span>
+    <span class="price-sale">335.-</span>
+    <span class="sale-badge">ลดราคา</span>
+  </div>
+</div>
+
+<div class="pack-item" onclick="selectPack(this,'2,195 เพชร',990)">
+  <div class="pack-name">2,195 เพชร</div>
+  <div class="pack-price-wrap">
+    <span class="price-old">1,030.-</span>
+    <span class="price-sale">990.-</span>
+    <span class="sale-badge">ลดราคา</span>
+  </div>
+</div>
+
+<div class="pack-item" onclick="selectPack(this,'3,688 เพชร',1650)">
+  <div class="pack-name">3,688 เพชร</div>
+  <div class="pack-price-wrap">
+    <span class="price-old">1,670.-</span>
+    <span class="price-sale">1,650.-</span>
+    <span class="sale-badge">ลดราคา</span>
+  </div>
+</div>
+
+<div class="pack-item" onclick="selectPack(this,'5,532 เพชร',2400)">
+  <div class="pack-name">5,532 เพชร</div>
+  <div class="pack-price-wrap">
+    <span class="price-old">2,500.-</span>
+    <span class="price-sale">2,400.-</span>
+    <span class="sale-badge">ลดราคา</span>
+  </div>
+</div>
+
+<div class="pack-item" onclick="selectPack(this,'9,288 เพชร',4100)">
+  <div class="pack-name">9,288 เพชร</div>
+  <div class="pack-price-wrap">
+    <span class="price-old">4,200.-</span>
+    <span class="price-sale">4,100.-</span>
+    <span class="sale-badge">ลดราคา</span>
+  </div>
+</div>
       </div>
     </div>
   </div>
@@ -388,7 +456,7 @@ body{background:#f2f8f5;color:#1e3f2d;padding-bottom:130px}
         </div>
       </div>
       <div class="info-box">
-        📌 <b>รายละเอียด:</b> ใช้ได้ 6 เกม ; Valorant / LoL / TFT / Wild Rift / LoR / 2XKO ใช้ได้เฉพาะไอดีไทย
+        📌 <b>รายละเอียด:</b> Valorant / LoL / TFT / Wild Rift / LoR / 2XKO ใช้ได้เฉพาะไอดีไทย
       </div>
     </div>
     <div class="card">
@@ -540,8 +608,7 @@ Object.entries(MOBILE_CONFIG).forEach(([pageId, cfg]) => {
           <input type="tel" id="phone-${pageId}" maxlength="10" inputmode="numeric" placeholder="เช่น 0812345678">
         </div>
       </div>
-      <div class="info-box">📌 <b>เงื่อนไข:</b> ${cfg.ruleText}</div>
-    </div>
+     </div>
 
     <div class="card">
       <div class="section-title">💰 กรอกยอดเงินที่ต้องการเติม</div>
@@ -550,7 +617,8 @@ Object.entries(MOBILE_CONFIG).forEach(([pageId, cfg]) => {
         <input type="number" id="amount-${pageId}" min="10" step="1" inputmode="numeric" placeholder="${cfg.allowFive ? 'เช่น 50, 55, 100' : 'เช่น 50, 100, 300'}" oninput="validateMobileAmount('${pageId}')">
       </div>
       <div id="warn-${pageId}" class="warn-text">⚠️ ${suffixMsg}</div>
-    </div>
+    
+<div class="info-box">📌 <b>เงื่อนไข:</b> ${cfg.ruleText}</div>
   `;
 });
 
@@ -754,7 +822,7 @@ function orderMessenger() {
 }
 
 function quickChat(topic) {
-  const msg = 'สวัสดี สนใจสอบถามข้อมูล';
+  const msg = 'สวัสดี สนใจสอบถาม / แจ้งปัญหา';
   const url = 'https://line.me/R/oaMessage/' + encodeURIComponent(LINE_ID) + '/?' + encodeURIComponent(msg);
   window.location.href = url;
 }
