@@ -246,7 +246,17 @@ textarea:focus {
           </div>
         </div>
       </div>
-
+      <!-- หมวด 4: สติ๊กเกอร์ไลน์ -->
+      <div class="cat-section" data-cat="line">
+        <div class="cat-header">💬 หมวดสติ๊กเกอร์ไลน์ / อิโมจิ / ธีม / เมโลดี้</div>
+        <div class="menu-grid">
+          <div class="game-card" data-keywords="สติ๊กเกอร์ ไลน์ อิโมจิ ธีม เมโลดี้ ของขวัญ line gift" onclick="openPage('line-sticker-page')">
+            <div class="game-icon"><img src="line.JPG" alt="สติ๊กเกอร์ไลน์"></div>
+            <h3>สติ๊กเกอร์ไลน์</h3>
+            <span>ส่งของขวัญ • แปะลิงก์เช็กยอด</span>
+          </div>
+        </div>
+      </div>
       <div id="empty-search" class="empty-search hidden">
         ไม่พบรายการที่ค้นหา ลองพิมพ์ชื่อเกม เครือข่าย หรือแอปใหม่อีกครั้งนะคะ
       </div>
@@ -553,6 +563,46 @@ textarea:focus {
   <div id="dtac-page" class="hidden"></div>
   <div id="nt-page" class="hidden"></div>
 </div>
+  <!-- สติ๊กเกอร์ไลน์ -->
+  <div id="line-sticker-page" class="hidden">
+    <button class="back-btn" onclick="openPage('home-page')">⬅️ กลับหน้าเลือกบริการ</button>
+    <div class="card">
+      <div class="game-title">
+        <div class="game-icon" style="margin:0;width:52px;height:52px"><img src="line.JPG" alt="สติ๊กเกอร์ไลน์"></div>
+        <div>
+          <h2 style="font-size:18px;color:#1b4332">สติ๊กเกอร์ อิโมจิ ธีม เมโลดี้ LINE</h2>
+          <span style="font-size:12px;color:#2e8b57">ไม่ต้องเดาเหรียญเอง • ส่งลิงก์ให้แอดมินเช็กยอด</span>
+        </div>
+      </div>
+      <div class="input-group" style="grid-template-columns:1fr">
+        <div class="input-box">
+          <label>ไอดีไลน์ หรือเบอร์โทรผู้รับ</label>
+          <input type="text" id="line-contact" placeholder="เช่น @idline หรือ 0812345678">
+        </div>
+        <div class="input-box">
+          <label>ลิงก์สิ่งของที่ต้องการ (ใส่ได้หลายลิงก์)</label>
+          <textarea id="line-item-link" rows="3" style="width:100%;box-sizing:border-box" placeholder="วางลิงก์จาก LINE Store ได้เลย (ถ้าหลายลิงก์ให้ขึ้นบรรทัดใหม่)"></textarea>
+        </div>
+      </div>
+      <div class="info-box">
+        📌 <b>หมายเหตุ:</b> แนบลิงก์สติ๊กเกอร์ / อิโมจิ / ธีม / เมโลดี้ ที่ต้องการให้ครบนะคะ แอดมินจะเช็กเหรียญและสรุปยอดให้ก่อนโอนค่ะ
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">🪙 เช็กราคาเหรียญไลน์ </div>
+      <div class="section-note">* ราคาหน้าเว็บเป็นเรทเหรียญมาตราฐาน มากหรือน้อยกว่านี้ส่งให้แอดมินเช็กราคาจากลิงก์อีกครั้ง</div>
+      <div class="grid">
+        <div class="pack-item" style="cursor:default"><div class="pack-name">50 เหรียญ</div><div class="pack-price">25.-</div></div>
+        <div class="pack-item" style="cursor:default"><div class="pack-name">70 เหรียญ</div><div class="pack-price">35.-</div></div>
+        <div class="pack-item" style="cursor:default"><div class="pack-name">85 เหรียญ</div><div class="pack-price">40.-</div></div>
+        <div class="pack-item" style="cursor:default"><span class="pack-tag">ยอดฮิต</span><div class="pack-name">100 เหรียญ</div><div class="pack-price">45.-</div></div>
+        <div class="pack-item" style="cursor:default"><div class="pack-name">120 เหรียญ</div><div class="pack-price">55.-</div></div>
+        <div class="pack-item" style="cursor:default"><div class="pack-name">130 เหรียญ</div><div class="pack-price">60.-</div></div>
+        <div class="pack-item" style="cursor:default"><div class="pack-name">150 เหรียญ</div><div class="pack-price">70.-</div></div>
+      </div>
+    </div>
+  </div>
 
 <div class="bottom-bar hidden" id="order-bar">
   <div class="bottom-inner">
@@ -624,7 +674,7 @@ Object.entries(MOBILE_CONFIG).forEach(([pageId, cfg]) => {
 
 const ALL_PAGES = [
   'home-page', 'mlbb-page', 'ff-page', 'robux-page', 'riot-page',
-  'hbo-page', 'disney-page', 'viu-page', 'ais-page', 'true-page', 'dtac-page', 'nt-page'
+  'hbo-page', 'disney-page', 'viu-page', 'ais-page', 'true-page', 'dtac-page', 'nt-page', 'line-sticker-page'
 ];
 
 let selectedPacks = [];
@@ -686,7 +736,7 @@ function openPage(pageId) {
   updateBottomSummary(null, '');
 
   // ล้างค่าช่องกรอกเมื่อกลับหน้าหลักหรือเปลี่ยนหน้า
-  ['uid', 'zoneid', 'ff-uid'].forEach(id => {
+    ['uid', 'zoneid', 'ff-uid', 'line-contact', 'line-item-link'].forEach(id => {
     const inp = document.getElementById(id);
     if (inp) inp.value = '';
   });
@@ -708,7 +758,10 @@ function openPage(pageId) {
   if (pageId === 'home-page') {
     orderBar.classList.add('hidden');
   } else {
-    orderBar.classList.remove('hidden');
+       orderBar.classList.remove('hidden');
+    if (pageId === 'line-sticker-page') {
+      updateBottomSummary('ส่งลิงก์ให้แอดมินเช็กเหรียญ', 'รอเช็กยอด');
+    }
   }
   window.scrollTo(0, 0);
 }
@@ -733,6 +786,21 @@ function selectPack(el, n, p) {
 }
 
 function getMsg() {
+  if (currentGame === 'line-sticker-page') {
+    const contact = (document.getElementById('line-contact')?.value || '').trim();
+    const itemLink = (document.getElementById('line-item-link')?.value || '').trim();
+    if (!contact) {
+      jumialert('🌸 กรุณากรอกไอดีไลน์หรือเบอร์โทรผู้รับก่อนสั่งซื้อน้า');
+      document.getElementById('line-contact')?.focus();
+      return null;
+    }
+    if (!itemLink) {
+      jumialert('🌸 กรุณาวางลิงก์สติ๊กเกอร์/อิโมจิ/ธีม/เมโลดี้ที่ต้องการก่อนสั่งซื้อน้า');
+      document.getElementById('line-item-link')?.focus();
+      return null;
+    }
+    return `สวัสดี สนใจสติ๊กเกอร์/อิโมจิ/ธีม/เมโลดี้ LINE (ให้แอดมินเช็กเหรียญ)\n📲 ไอดีไลน์/เบอร์โทร : ${contact}\n🔗 ลิงก์สิ่งของ :\n${itemLink}`;
+  }
   if (isMobilePage(currentGame)) {
     const cfg = MOBILE_CONFIG[currentGame];
     const phone = (document.getElementById(`phone-${currentGame}`)?.value || '').trim();
