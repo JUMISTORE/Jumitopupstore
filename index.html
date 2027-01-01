@@ -120,6 +120,35 @@ textarea:focus {
 }
 .game-card{position:relative}
 .card-sale-badge{position:absolute;top:8px;right:8px;background:#dc2626;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;line-height:1.3;box-shadow:0 2px 6px rgba(220,38,38,.35);z-index:2}
+/* รูปทรงป้ายรวม */
+.game-card::after {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  line-height: 1.3;
+  z-index: 2;
+}
+
+/* แยกตามแต่ละเกม/สินค้า (อยากเอาอันไหนออกก็ลบทั้งบล็อกนั้นได้เลย) */
+.game-card[onclick*="mlbb-page"]::after {
+  content: "ยอดฮิต";
+  background: #15803d;
+}
+.game-card[onclick*="hbo-page"]::after,
+.game-card[onclick*="disney-page"]::after,
+.game-card[onclick*="viu-page"]::after {
+  content: "ลดราคา";
+  background: #dc2626;
+}
+.game-card[onclick*="line-sticker-page"]::after {
+  content: "ราคาสุดคุ้ม";
+  background: #dc2626;
+}
 </style>
 </head>
 <body>
@@ -167,7 +196,7 @@ textarea:focus {
         <div class="cat-header">🎮 หมวดเติมเกม &amp; บัตรเติมเกม</div>
         <div class="menu-grid">
         <div class="game-card" data-keywords="mobile legends mlbb เพชร" onclick="openPage('mlbb-page')">
-              <div class="card-sale-badge">ลดราคา</div>
+              
               <div class="game-icon"><img src="mlbb.png.PNG" alt="Mobile Legends"></div>
               <h3>Mobile Legends TH</h3>
               <span>เติมเพชร • เข้าไว 5 นาที</span>
@@ -333,53 +362,14 @@ textarea:focus {
         <div class="pack-item" onclick="selectPack(this,'86 เพชร',45)"><div class="pack-name">86 เพชร</div><div class="pack-price">45.-</div></div>
         <div class="pack-item" onclick="selectPack(this,'172 เพชร',87)"><div class="pack-name">172 เพชร</div><div class="pack-price">87.-</div></div>
         <div class="pack-item" onclick="selectPack(this,'257 เพชร',130)"><div class="pack-name">257 เพชร</div><div class="pack-price">130.-</div></div>
-        <div class="pack-item" onclick="selectPack(this,'706 เพชร',335)">
-  <div class="pack-name">706 เพชร</div>
-  <div class="pack-price-wrap">
-    <span class="price-old">340.-</span>
-    <span class="price-sale">335.-</span>
-    <span class="sale-badge">ลดราคา</span>
-  </div>
-</div>
-
-<div class="pack-item" onclick="selectPack(this,'2,195 เพชร',990)">
-  <div class="pack-name">2,195 เพชร</div>
-  <div class="pack-price-wrap">
-    <span class="price-old">1,030.-</span>
-    <span class="price-sale">990.-</span>
-    <span class="sale-badge">ลดราคา</span>
-  </div>
-</div>
-
-<div class="pack-item" onclick="selectPack(this,'3,688 เพชร',1650)">
-  <div class="pack-name">3,688 เพชร</div>
-  <div class="pack-price-wrap">
-    <span class="price-old">1,670.-</span>
-    <span class="price-sale">1,650.-</span>
-    <span class="sale-badge">ลดราคา</span>
-  </div>
-</div>
-
-<div class="pack-item" onclick="selectPack(this,'5,532 เพชร',2400)">
-  <div class="pack-name">5,532 เพชร</div>
-  <div class="pack-price-wrap">
-    <span class="price-old">2,500.-</span>
-    <span class="price-sale">2,400.-</span>
-    <span class="sale-badge">ลดราคา</span>
-  </div>
-</div>
-
-<div class="pack-item" onclick="selectPack(this,'9,288 เพชร',4100)">
-  <div class="pack-name">9,288 เพชร</div>
-  <div class="pack-price-wrap">
-    <span class="price-old">4,200.-</span>
-    <span class="price-sale">4,100.-</span>
-    <span class="sale-badge">ลดราคา</span>
-  </div>
-</div>
+        <div class="pack-item" onclick="selectPack(this,'706 เพชร',340)"><div class="pack-name">706 เพชร</div><div class="pack-price">340.-</div></div>
+<div class="pack-item" onclick="selectPack(this,'2,195 เพชร',1020)"><div class="pack-name">2,195 เพชร</div><div class="pack-price">1,020.-</div></div>
+<div class="pack-item" onclick="selectPack(this,'3,688 เพชร',1670)"><div class="pack-name">3,688 เพชร</div><div class="pack-price">1,670.-</div></div>
+<div class="pack-item" onclick="selectPack(this,'5,532 เพชร',2500)"><div class="pack-name">5,532 เพชร</div><div class="pack-price">2,500.-</div></div>
+<div class="pack-item" onclick="selectPack(this,'9,288 เพชร',4200)"><div class="pack-name">9,288 เพชร</div><div class="pack-price">4,200.-</div></div>
       </div>
     </div>
-  </div>
+</div>
 
   <!-- Free Fire -->
   <div id="ff-page" class="hidden">
